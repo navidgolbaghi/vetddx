@@ -1,5 +1,5 @@
 // Offline cache. Bump VERSION whenever app files or built-in data change.
-const VERSION = 'vetddx-v1';
+const VERSION = 'vetddx-v2';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'parser.js', 'manifest.webmanifest',
   'vendor/xlsx.full.min.js', 'data/dog.json', 'data/cat.json', 'icons/icon-192.png', 'icons/icon-512.png'];
 

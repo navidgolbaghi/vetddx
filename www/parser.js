@@ -26,19 +26,18 @@
   /** rows: array of arrays (first row = header). Returns {signs, diseases}. */
   function parseRows(rows, opts) {
     opts = opts || {};
-    rows = rows.filter(r => r && r.some(c => clean(c) !== ''));
-    if (rows.length < 2) throw new Error('The sheet looks empty.');
-    let header = rows[0].map(clean);
+    if (!rows[0]) throw new Error('Row 1 (the header row) is empty.');
+    let header = Array.from(rows[0] || [], clean);
 
     let transposed = opts.transpose;
     if (transposed === undefined) transposed = DIS_RE.test(header[0] || '');
     if (transposed) {
       // diseases are rows → flip to signs-as-rows
-      const w = Math.max(...rows.map(r => r.length));
+      const w = Math.max(...rows.map(r => (r || []).length));
       const flipped = [];
-      for (let c = 0; c < w; c++) flipped.push(rows.map(r => r[c]));
-      rows = flipped.filter(r => r && r.some(c => clean(c) !== ''));
-      header = rows[0].map(clean);
+      for (let c = 0; c < w; c++) flipped.push(Array.from(rows, r => r ? r[c] : undefined));
+      rows = flipped;
+      header = Array.from(rows[0] || [], clean);
     }
 
     const catCol = CAT_RE.test(header[1] || '') ? 1 : -1;
@@ -50,34 +49,59 @@
     let lastCat = '';
     for (let r = 1; r < rows.length; r++) {
       const row = rows[r];
+      if (!row) continue;
       const name = clean(row[0]);
       if (!name) continue;
       let cat = catCol === 1 ? clean(row[1]) : '';
-      if (catCol === 1 && !cat) cat = lastCat; else lastCat = cat;
+      if (catCol === 1) { if (cat) lastCat = cat; else cat = lastCat; }
       let any = false;
-      diseaseNames.forEach((dn, i) => {
-        if (!dn) return;
-        const sc = toScore(row[firstDis + i]);
-        if (sc > 0) { diseases[i].s[name] = sc; any = true; }
+      row.forEach((v, c) => {
+        if (c < firstDis) return;
+        const d = diseases[c - firstDis];
+        if (!d || !d.name) return;
+        const sc = toScore(v);
+        if (sc > 0) { d.s[name] = sc; any = true; }
       });
-      // a row with no scores and no disease columns filled may be a category divider
-      if (!any && catCol === -1 && row.slice(1).every(c => clean(c) === '')) { lastCat = name; continue; }
-      if (!any && catCol === -1 && lastCat) cat = lastCat;
-      if (catCol === -1 && lastCat && !cat) cat = lastCat;
-      signs.push({ name, category: cat || 'Signs' });
+      if (any) signs.push({ name, category: cat || 'Signs' });
     }
     const out = diseases.filter(d => d.name && Object.keys(d.s).length);
     if (!signs.length || !out.length) throw new Error('No signs or diseases with scores were found.');
     return { signs, diseases: out };
   }
 
+  const TYPE_CODES = { S: 'Symptom', E: 'Physical exam', L: 'Lab', I: 'Imaging / test', P: 'Paraclinical' };
+
+  /** Sheet → sparse rows (only filled cells; empty cells cost nothing). */
+  function sheetRows(XLSX, ws) {
+    const rows = [];
+    for (const k in ws) {
+      if (k[0] === '!') continue;
+      const v = ws[k].v;
+      if (v === null || v === undefined || v === '') continue;
+      const a = XLSX.utils.decode_cell(k);
+      (rows[a.r] || (rows[a.r] = []))[a.c] = v;
+    }
+    return rows;
+  }
+
   /** XLSX = SheetJS global/module; data = ArrayBuffer */
   function parseWorkbook(XLSX, data, opts) {
-    const wb = XLSX.read(data, { type: 'array' });
-    const name = wb.SheetNames.find(n => /disease/i.test(n)) || wb.SheetNames[0];
-    const rows = XLSX.utils.sheet_to_json(wb.Sheets[name], { header: 1, raw: true, defval: null });
-    const db = parseRows(rows, opts);
+    const names = XLSX.read(data, { type: 'array', bookSheets: true }).SheetNames;
+    const name = names.find(n => /^diseases?$/i.test(n.trim())) || names.find(n => /disease/i.test(n)) || names[0];
+    const typeName = names.find(n => /sign.?type|^types?$|categor/i.test(n));
+    const wb = XLSX.read(data, { type: 'array', sheets: typeName ? [name, typeName] : [name], dense: false });
+    const db = parseRows(sheetRows(XLSX, wb.Sheets[name]), opts);
     db.sheet = name;
+    if (typeName && wb.Sheets[typeName]) {
+      const map = {};
+      sheetRows(XLSX, wb.Sheets[typeName]).slice(1).forEach(r => {
+        if (!r || !r[0]) return;
+        const code = clean(r[1]).toUpperCase();
+        const label = TYPE_CODES[code] || clean(r[2]) || clean(r[1]);
+        if (label) map[clean(r[0])] = label;
+      });
+      db.signs.forEach(s => { if (map[s.name]) s.category = map[s.name]; });
+    }
     return db;
   }
 
