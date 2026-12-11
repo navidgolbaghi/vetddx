@@ -1,0 +1,155 @@
+{
+ "species": "dog",
+ "demo": true,
+ "source": "DEMO placeholder \u2014 not clinical data. Replace with your Excel database.",
+ "version": "demo",
+ "signs": [
+  {
+   "name": "Vomiting",
+   "category": "Symptom"
+  },
+  {
+   "name": "Diarrhea",
+   "category": "Symptom"
+  },
+  {
+   "name": "Polyuria/polydipsia",
+   "category": "Symptom"
+  },
+  {
+   "name": "Lethargy",
+   "category": "Symptom"
+  },
+  {
+   "name": "Anorexia",
+   "category": "Symptom"
+  },
+  {
+   "name": "Weight loss",
+   "category": "Symptom"
+  },
+  {
+   "name": "Abdominal pain",
+   "category": "Physical exam"
+  },
+  {
+   "name": "Fever",
+   "category": "Physical exam"
+  },
+  {
+   "name": "Pale mucous membranes",
+   "category": "Physical exam"
+  },
+  {
+   "name": "Dehydration",
+   "category": "Physical exam"
+  },
+  {
+   "name": "Azotemia",
+   "category": "Paraclinical"
+  },
+  {
+   "name": "Elevated ALT",
+   "category": "Paraclinical"
+  },
+  {
+   "name": "Hyperglycemia",
+   "category": "Paraclinical"
+  },
+  {
+   "name": "Glucosuria",
+   "category": "Paraclinical"
+  },
+  {
+   "name": "Hyponatremia/hyperkalemia",
+   "category": "Paraclinical"
+  },
+  {
+   "name": "Anemia",
+   "category": "Paraclinical"
+  }
+ ],
+ "diseases": [
+  {
+   "name": "Acute pancreatitis",
+   "s": {
+    "Vomiting": 3,
+    "Abdominal pain": 3,
+    "Anorexia": 2,
+    "Lethargy": 2,
+    "Fever": 1,
+    "Diarrhea": 1,
+    "Dehydration": 2
+   }
+  },
+  {
+   "name": "Diabetes mellitus",
+   "s": {
+    "Polyuria/polydipsia": 3,
+    "Weight loss": 2,
+    "Hyperglycemia": 3,
+    "Glucosuria": 3,
+    "Lethargy": 1
+   }
+  },
+  {
+   "name": "Chronic kidney disease",
+   "s": {
+    "Polyuria/polydipsia": 3,
+    "Azotemia": 3,
+    "Weight loss": 2,
+    "Vomiting": 2,
+    "Anorexia": 2,
+    "Anemia": 2,
+    "Pale mucous membranes": 1,
+    "Dehydration": 2
+   }
+  },
+  {
+   "name": "Hypoadrenocorticism",
+   "s": {
+    "Vomiting": 2,
+    "Diarrhea": 2,
+    "Lethargy": 3,
+    "Anorexia": 2,
+    "Hyponatremia/hyperkalemia": 3,
+    "Azotemia": 2,
+    "Dehydration": 2,
+    "Polyuria/polydipsia": 1
+   }
+  },
+  {
+   "name": "Parvoviral enteritis",
+   "s": {
+    "Vomiting": 3,
+    "Diarrhea": 3,
+    "Lethargy": 3,
+    "Anorexia": 3,
+    "Fever": 2,
+    "Dehydration": 3,
+    "Abdominal pain": 1
+   }
+  },
+  {
+   "name": "Hepatitis",
+   "s": {
+    "Vomiting": 2,
+    "Anorexia": 2,
+    "Lethargy": 2,
+    "Elevated ALT": 3,
+    "Polyuria/polydipsia": 1,
+    "Weight loss": 1
+   }
+  },
+  {
+   "name": "IMHA",
+   "s": {
+    "Lethargy": 3,
+    "Pale mucous membranes": 3,
+    "Anemia": 3,
+    "Fever": 2,
+    "Anorexia": 2
+   }
+  }
+ ]
+}

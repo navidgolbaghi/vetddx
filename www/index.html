@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f5c55">
+<meta name="description" content="Ranked differential diagnosis for dogs and cats">
+<title>VetDDx</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <img src="icons/icon-192.png" alt="" width="28" height="28">
+    <span>VetDDx</span>
+  </div>
+  <div class="species" role="tablist" aria-label="Species">
+    <button role="tab" data-sp="dog" aria-selected="true">Dog</button>
+    <button role="tab" data-sp="cat" aria-selected="false">Cat</button>
+  </div>
+  <button class="icon-btn" id="menuBtn" aria-label="Menu">
+    <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+  </button>
+</header>
+
+<div id="demoBanner" class="banner" hidden>Demo data only. Load your Excel database from the ⋮ menu.</div>
+
+<main class="layout">
+  <section class="pane" id="signsPane">
+    <div class="search">
+      <input id="q" type="search" placeholder="Search signs, exam or lab findings…" autocomplete="off" enterkeyhint="search">
+    </div>
+    <div class="cats" id="cats"></div>
+    <div class="selected" id="selected"></div>
+    <ul class="signs" id="signList"></ul>
+  </section>
+
+  <section class="pane" id="resultsPane">
+    <div class="results-head">
+      <h2>Differential diagnosis</h2>
+      <span id="resCount" class="muted"></span>
+    </div>
+    <ol class="results" id="results"></ol>
+    <p class="empty" id="resEmpty">Select clinical signs to see the ranked differentials.</p>
+  </section>
+</main>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="signsPane" class="on">Signs <b id="selCount"></b></button>
+  <button data-tab="resultsPane">Results <b id="topHint"></b></button>
+</nav>
+
+<dialog id="menu">
+  <form method="dialog" class="sheet">
+    <h3>Database</h3>
+    <p class="muted" id="dbInfo"></p>
+    <label class="file-btn">
+      Load Excel database for <span id="spName">dog</span>…
+      <input type="file" id="xlsx" accept=".xlsx,.xls,.xlsm,.csv">
+    </label>
+    <button type="button" id="resetDb" class="ghost">Restore built-in database</button>
+    <button type="button" id="clearSel" class="ghost">Clear selected signs</button>
+    <a id="apkLink" class="ghost" href="VetDDx.apk" download hidden>Download Android app (APK)</a>
+    <hr>
+    <p class="small muted">Scores: 1 = weak (+), 2 = moderate (++), 3 = strong (+++). Diseases are ranked by the sum of scores for the selected signs. This is decision support only. Clinical judgement comes first.</p>
+    <button value="close" class="primary">Close</button>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="parser.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

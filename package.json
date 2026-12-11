@@ -1,0 +1,21 @@
+{
+  "name": "vetddx",
+  "version": "1.0.0",
+  "description": "Ranked differential diagnosis for dogs and cats",
+  "scripts": {
+    "serve": "npx --yes http-server www -p 8080 -c-1",
+    "data:dog": "node tools/excel-to-json.mjs",
+    "android": "npx cap sync android"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.1.1"
+  }
+}

@@ -1,0 +1,121 @@
+{
+ "species": "cat",
+ "demo": true,
+ "source": "DEMO placeholder \u2014 not clinical data. Replace with your Excel database.",
+ "version": "demo",
+ "signs": [
+  {
+   "name": "Vomiting",
+   "category": "Symptom"
+  },
+  {
+   "name": "Polyuria/polydipsia",
+   "category": "Symptom"
+  },
+  {
+   "name": "Weight loss",
+   "category": "Symptom"
+  },
+  {
+   "name": "Polyphagia",
+   "category": "Symptom"
+  },
+  {
+   "name": "Anorexia",
+   "category": "Symptom"
+  },
+  {
+   "name": "Dyspnea",
+   "category": "Symptom"
+  },
+  {
+   "name": "Tachycardia",
+   "category": "Physical exam"
+  },
+  {
+   "name": "Palpable thyroid nodule",
+   "category": "Physical exam"
+  },
+  {
+   "name": "Jaundice",
+   "category": "Physical exam"
+  },
+  {
+   "name": "Small kidneys",
+   "category": "Physical exam"
+  },
+  {
+   "name": "Azotemia",
+   "category": "Paraclinical"
+  },
+  {
+   "name": "Elevated T4",
+   "category": "Paraclinical"
+  },
+  {
+   "name": "Hyperglycemia",
+   "category": "Paraclinical"
+  },
+  {
+   "name": "Elevated ALP",
+   "category": "Paraclinical"
+  },
+  {
+   "name": "Pleural effusion",
+   "category": "Paraclinical"
+  }
+ ],
+ "diseases": [
+  {
+   "name": "Hyperthyroidism",
+   "s": {
+    "Weight loss": 3,
+    "Polyphagia": 3,
+    "Tachycardia": 3,
+    "Palpable thyroid nodule": 3,
+    "Elevated T4": 3,
+    "Vomiting": 2,
+    "Polyuria/polydipsia": 2
+   }
+  },
+  {
+   "name": "Chronic kidney disease",
+   "s": {
+    "Polyuria/polydipsia": 3,
+    "Weight loss": 2,
+    "Azotemia": 3,
+    "Small kidneys": 3,
+    "Vomiting": 2,
+    "Anorexia": 2
+   }
+  },
+  {
+   "name": "Diabetes mellitus",
+   "s": {
+    "Polyuria/polydipsia": 3,
+    "Polyphagia": 2,
+    "Weight loss": 2,
+    "Hyperglycemia": 3
+   }
+  },
+  {
+   "name": "Hepatic lipidosis",
+   "s": {
+    "Anorexia": 3,
+    "Jaundice": 3,
+    "Elevated ALP": 3,
+    "Weight loss": 2,
+    "Vomiting": 2
+   }
+  },
+  {
+   "name": "Congestive heart failure",
+   "s": {
+    "Dyspnea": 3,
+    "Pleural effusion": 3,
+    "Tachycardia": 2,
+    "Anorexia": 1
+   }
+  }
+ ]
+}

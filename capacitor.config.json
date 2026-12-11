@@ -1,0 +1,6 @@
+{
+  "appId": "com.vetddx.app",
+  "appName": "VetDDx",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}
